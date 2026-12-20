@@ -1,5 +1,5 @@
 import parse from '@emmetio/abbreviation';
-import type { AbbreviationNode, AbbreviationAttribute, Abbreviation } from '@emmetio/abbreviation';
+import type { AbbreviationNode, AbbreviationAttribute, Abbreviation, Repeater } from '@emmetio/abbreviation';
 import { findDeepest, isNode, type Container } from './utils';
 import type { Config } from '../config';
 
@@ -14,6 +14,7 @@ import type { Config } from '../config';
  */
 export default function resolveSnippets(abbr: Abbreviation, config: Config): Abbreviation {
     const stack: string[] = [];
+    const repeaters: Repeater[] = [];
     const reversed = config.options['output.reverseAttributes'];
     const { warn } = config;
 
@@ -30,14 +31,14 @@ export default function resolveSnippets(abbr: Abbreviation, config: Config): Abb
         let snippetAbbr: Abbreviation;
         try {
             // User may add invlid snippet. In this case, silently bail out
-            snippetAbbr = parse(snippet, config);
+            snippetAbbr = parse(snippet, repeaters.length ? { ...config, repeaters } : config);
         } catch (err) {
             warn?.(`Unable to parse "${snippet}" snippet`, err);
             return null;
         }
 
         stack.push(snippet);
-        walkResolve(snippetAbbr, resolve, config);
+        walkResolve(snippetAbbr, resolve, repeaters);
         stack.pop();
 
         // Add attributes from current node into every top-level node of parsed abbreviation
@@ -53,25 +54,33 @@ export default function resolveSnippets(abbr: Abbreviation, config: Config): Abb
         return snippetAbbr;
     };
 
-    walkResolve(abbr, resolve, config);
+    walkResolve(abbr, resolve, repeaters);
     return abbr;
 }
 
-function walkResolve(node: Container, resolve: (node: AbbreviationNode) => Abbreviation | null, config: Config): AbbreviationNode[] {
+function walkResolve(node: Container, resolve: (node: AbbreviationNode) => Abbreviation | null, repeaters: Repeater[]): AbbreviationNode[] {
     let children: AbbreviationNode[] = [];
 
     for (const child of node.children) {
+        if (child.repeat) {
+            repeaters.push(child.repeat);
+        }
+
         const resolved = resolve(child);
         if (resolved) {
             children = children.concat(resolved.children);
 
             const deepest = findDeepest(resolved);
             if (isNode(deepest.node)) {
-                deepest.node.children = deepest.node.children.concat(walkResolve(child, resolve, config));
+                deepest.node.children = deepest.node.children.concat(walkResolve(child, resolve, repeaters));
             }
         } else {
             children.push(child);
-            child.children = walkResolve(child, resolve, config);
+            child.children = walkResolve(child, resolve, repeaters);
+        }
+
+        if (child.repeat) {
+            repeaters.pop();
         }
     }
 
