@@ -7,6 +7,9 @@ export interface ParserOptions {
     /** Variable values for `${var}` tokens */
     variables?: { [name: string]: string };
 
+    /** Enclosing repeaters when parsing a nested snippet */
+    repeaters?: Repeater[];
+
     /** Max amount of repeated elements in abbreviation */
     maxRepeat?: number;
 

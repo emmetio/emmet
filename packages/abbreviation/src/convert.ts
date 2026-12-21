@@ -27,7 +27,7 @@ export default function convert(abbr: TokenGroup, options: ParserOptions = {}): 
         type: 'Abbreviation',
         children: convertGroup(abbr, {
             inserted: false,
-            repeaters: [],
+            repeaters: options.repeaters?.slice() || [],
             text: options.text,
             cleanText,
             repeatGuard: options.maxRepeat || Number.POSITIVE_INFINITY,

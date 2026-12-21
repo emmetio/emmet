@@ -15,6 +15,16 @@ describe('Snippets', () => {
         Object.keys(xsl).forEach(k => ok(markup(xsl[k]), k));
     });
 
+    it('numbers custom snippets in the enclosing repeater', () => {
+        const snippets = {
+            test: '(div>div.aaa{$}+div.bbb{$})',
+            row: 'i{$@^}'
+        };
+
+        equal(expand('test*2', { snippets }), expand(snippets.test + '*2'));
+        equal(expand('section*2>row*2', { snippets }), expand('section*2>i{$@^}*2'));
+    });
+
     it('Invalid snippets', () => {
         const snippets = {
             invalid: 'invalid snippet',
