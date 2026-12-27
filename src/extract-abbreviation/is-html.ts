@@ -57,8 +57,7 @@ export default function isHtml(scanner: BackwardScanner): boolean {
                 break;
             } else if (consumeAttributeWithUnquotedValue(scanner)) {
                 // identifier was a part of unquoted value
-                ok = true;
-                break;
+                continue;
             }
 
             // invalid tag
