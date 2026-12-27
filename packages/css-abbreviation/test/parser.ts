@@ -21,6 +21,11 @@ describe('CSS Abbreviation parser', () => {
         equal(expand('lh1.'), 'lh: 1;');
     });
 
+    it('important suffix', () => {
+        equal(expand('p10!IMPORTANT+m0!'), 'p: 10 !important;m: 0 !important;');
+        equal(expand('p!importantValue'), 'p: importantValue !important;');
+    });
+
     it('color', () => {
         equal(expand('c#'), 'c: #000000;');
         equal(expand('c#1'), 'c: #111111;');

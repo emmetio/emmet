@@ -70,6 +70,13 @@ function consumeProperty(scanner: TokenScanner, options: ParseOptions): CSSPrope
     while (readable(scanner)) {
         if (consume(scanner, isImportant)) {
             important = true;
+            // Accept the full !important suffix as well as the ! shorthand.
+            const keyword = peek(scanner);
+            const next = scanner.tokens[scanner.pos + 1];
+            if (keyword && isLiteral(keyword) && keyword.value.toLowerCase() === 'important'
+                && (!next || isSiblingOperator(next))) {
+                scanner.pos++;
+            }
         } else if (valueFragment = consumeValue(scanner, valueMode)) {
             value.push(valueFragment);
         } else if (!consume(scanner, isFragmentDelimiter)) {

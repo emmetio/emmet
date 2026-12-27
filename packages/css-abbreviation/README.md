@@ -36,4 +36,6 @@ Emmet stylesheet abbreviation element may start with name and followed by values
 
 ### Operators
 
+End a property with `!` or `!important` to set its `important` flag. For example, `p10!important+m0` marks only the first property as important.
+
 Since CSS properties can’t be nested, the only available operator is `+`.

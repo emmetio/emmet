@@ -161,6 +161,7 @@ describe('Stylesheet abbreviations', () => {
 
     it('important', () => {
         equal(expand('!'), '!important');
+        equal(expand('dn!important'), 'display: none !important;');
         equal(expand('p!'), 'padding: ${0} !important;');
         equal(expand('p0!'), 'padding: 0 !important;');
     });
