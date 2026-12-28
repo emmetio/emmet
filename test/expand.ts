@@ -35,6 +35,9 @@ describe('Expand Abbreviation', () => {
             equal(expand('a.test'), '<a href="" class="test"></a>');
             equal(expand('a.test', reverse), '<a class="test" href=""></a>');
 
+            equal(expand('div[(hello)]'), '<div (hello)=""></div>');
+            equal(expand('button[(click)="save()"]'), '<button (click)="save()"></button>');
+
             equal(expand('test', opt), '<test bar="bar" baz={}></test>');
             equal(expand('test[foo]', opt), '<test bar="bar" baz={}></test>');
             equal(expand('test[baz=a foo=1]', opt), '<test foo="1" bar="bar" baz={a}></test>');

@@ -26,7 +26,7 @@ const tokenVisitor: { [name: string]: TokenVisitor } = {
         } else if (token.context === 'expression') {
             return token.open ? '{' : '}';
         } else {
-            return token.open ? '(' : '}';
+            return token.open ? '(' : ')';
         }
     },
     Operator(token: Operator) {
