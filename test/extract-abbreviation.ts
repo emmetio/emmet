@@ -46,6 +46,7 @@ describe('Extract abbreviation', () => {
     });
 
     it('abbreviation with attributes', () => {
+        deepStrictEqual(extract('a[href=#]>p>a[href=#]'), result('a[href=#]>p>a[href=#]', 0));
         deepStrictEqual(extract('a foo[bar|]'), result('foo[bar]', 2));
         deepStrictEqual(extract('a foo[bar="baz" a b]'), result('foo[bar="baz" a b]', 2));
         deepStrictEqual(extract('foo bar[a|] baz'), result('bar[a]', 4));
