@@ -152,7 +152,7 @@ function pushAttribute(attr: AbbreviationAttribute, state: WalkState) {
             pushString(out, '=' + lQuote);
             pushTokens(value, state);
             pushString(out, rQuote);
-        } else if (config.options['output.selfClosingStyle'] !== 'html') {
+        } else if (config.syntax !== 'jsx' && config.options['output.selfClosingStyle'] !== 'html') {
             pushString(out, '=' + lQuote + rQuote);
         }
     }

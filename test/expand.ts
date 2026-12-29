@@ -130,6 +130,16 @@ describe('Expand Abbreviation', () => {
             equal(expand('div.{theme.style}', config), '<div className={theme.style}></div>');
         });
 
+        it('compact boolean attributes in JSX', () => {
+            const xml = { 'output.compactBoolean': true, 'output.selfClosingStyle': 'xml' } as const;
+            const xhtml = { ...xml, 'output.selfClosingStyle': 'xhtml' } as const;
+
+            equal(expand('div[a. b.]', { syntax: 'jsx', options: xml }), '<div a b></div>');
+            equal(expand('Button[disabled]/', { syntax: 'jsx', options: xml }), '<Button disabled/>');
+            equal(expand('Button[disabled]/', { syntax: 'jsx', options: xhtml }), '<Button disabled />');
+            equal(expand('Button[disabled]/', { syntax: 'xml', options: xml }), '<Button disabled=""/>');
+        });
+
         it('override attributes', () => {
             const config = { syntax: 'jsx' };
             equal(expand('.bar', config), '<div className="bar"></div>');
