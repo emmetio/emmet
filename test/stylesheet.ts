@@ -45,6 +45,23 @@ describe('Stylesheet abbreviations', () => {
             ok(score('ab', 'a-b') > score('ab', 'acb'));
         });
 
+        it('matches each character of the target at most once', () => {
+            equal(score('abb', 'abc'), 0);
+            equal(score('abb', 'abzz'), 0);
+            ok(score('abb', 'abc', true) < score('abc', 'abc', true));
+            ok(score('abb', 'abbc') > 0);
+            ok(score('abb', 'ab-b') > 0);
+        });
+
+        it('does not prefer a snippet that lacks a repeated character', () => {
+            const config = resolveConfig({
+                type: 'stylesheet',
+                snippets: { xzy: 'color:red;', xzzx: 'color:blue;' },
+                options: { 'stylesheet.fuzzySearchMinScore': 0 }
+            });
+            equal(expand('xzz', config), 'color: blue;');
+        });
+
         it('pick padding or position', () => {
             const items = ['p', 'pb', 'pl', 'pos', 'pa', 'oa', 'soa', 'pr', 'pt'];
 
