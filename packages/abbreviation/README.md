@@ -53,6 +53,18 @@ name.class#id[attributes?, ...]{text value}*repeater/
 * `*N` — element repeater, tells parser to create `N` copies of given node.
 * `/` — optional self-closing operator. Marks element with `node.selfClosing = true`.
 
+### Escaping special characters
+
+Use a backslash (`\`) to include the next character literally. For example, `span{a\}b}` puts `a}b` in the text node. Only the final `}` closes the text. In `p{\$5}*2`, both paragraphs contain `$5` because the escaped dollar sign does not trigger numbering.
+
+In a JavaScript string, double the backslash so the parser receives one:
+
+```js
+parse('span{a\\}b}').children[0].value; // ['a}b']
+```
+
+Balanced braces inside an expression are already paired by the parser. For a JSX style object, write `div[style={{ padding: '0px' }}]` with both closing braces unescaped.
+
 ### Operators
 
 Each element of abbreviation must be separated with any of these operators:
