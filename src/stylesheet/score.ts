@@ -59,6 +59,7 @@ export default function scoreMatch(str1: string, str2: string, partialMatch = fa
             if (ch1 === ch2) {
                 found = true;
                 score += maxLength - (acronym ? i : j);
+                j++;
                 break;
             }
 
