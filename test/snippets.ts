@@ -15,6 +15,13 @@ describe('Snippets', () => {
         Object.keys(xsl).forEach(k => ok(markup(xsl[k]), k));
     });
 
+    it('leaves obsolete HTML snippets and their aliases out of completions', () => {
+        for (const key of ['isindex', 'applet', 'keygen', 'kg']) {
+            ok(!(key in html), key);
+        }
+        equal(expand('kg'), '<kg></kg>');
+    });
+
     it('numbers custom snippets in the enclosing repeater', () => {
         const snippets = {
             test: '(div>div.aaa{$}+div.bbb{$})',
